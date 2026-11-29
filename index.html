@@ -3,102 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Task Manager Extended | Vistula</title>
+  <title>Task Manager Extended | Vistula 72564</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <header class="app-header">
-      <div class="header-main">
+  <div class="page-wrap">
+    <header class="topbar">
+      <div class="brand-block">
         <h1>Task Manager</h1>
-        <p class="student-badge">
-          Student ID: <span id="student-id">72564</span>
-        </p>
+        <p class="student-meta">Student ID: <span id="student-id">72564</span></p>
       </div>
-      <nav class="header-nav" aria-label="Primary navigation">
-        <a id="statistics-link" class="nav-link" href="statistics.html">
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <a id="statistics-link" class="nav-button" href="statistics.html">
           Statistics
         </a>
       </nav>
     </header>
 
-    <main class="app-main">
+    <main class="main-stack">
+      <section class="strip-panel" aria-labelledby="categories-heading">
+        <div class="strip-row">
+          <div class="strip-info">
+            <h2 id="categories-heading">Categories</h2>
+            <div id="category-list" class="category-tags" aria-live="polite"></div>
+          </div>
+          <form id="category-form" class="category-inline-form">
+            <label for="category-name" class="sr-only">New category name</label>
+            <input
+              type="text"
+              id="category-name"
+              name="categoryName"
+              placeholder="New category name"
+              required
+              autocomplete="off"
+            />
+            <button type="submit" id="category-submit" class="btn btn-secondary">
+              Add Category
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="composer-panel" aria-labelledby="form-heading">
+        <h2 id="form-heading">New Task</h2>
+        <form id="task-form" class="composer-form">
+          <div class="composer-row">
+            <div class="field">
+              <label for="task-title">Title <span class="required">*</span></label>
+              <input
+                type="text"
+                id="task-title"
+                name="title"
+                placeholder="Task title"
+                required
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field">
+              <label for="task-category">Category <span class="required">*</span></label>
+              <select id="task-category" name="categoryId" required>
+                <option value="">Select a category...</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="composer-bottom">
+            <div class="field field-grow">
+              <label for="task-description">Description</label>
+              <textarea
+                id="task-description"
+                name="description"
+                rows="2"
+                placeholder="Optional notes for this task"
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="task-submit" class="btn btn-primary">
+                Add Task
+              </button>
+              <button type="button" id="cancel-edit" class="btn btn-secondary" hidden>
+                Cancel Edit
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
       <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
 
-      <div class="workspace-grid">
-        <aside class="composer-column" aria-label="Task and category forms">
-          <section class="panel panel-composer" aria-labelledby="form-heading">
-            <h2 id="form-heading">New Task</h2>
-            <form id="task-form">
-              <div class="field">
-                <label for="task-title">Title <span class="required">*</span></label>
-                <input
-                  type="text"
-                  id="task-title"
-                  name="title"
-                  placeholder="Task title"
-                  required
-                  autocomplete="off"
-                />
-              </div>
-
-              <div class="field">
-                <label for="task-category">Category <span class="required">*</span></label>
-                <select id="task-category" name="categoryId" required>
-                  <option value="">Select a category...</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="task-description">Description</label>
-                <textarea
-                  id="task-description"
-                  name="description"
-                  rows="3"
-                  placeholder="Optional notes for this task"
-                ></textarea>
-              </div>
-
-              <div class="form-actions">
-                <button type="submit" id="task-submit" class="btn btn-primary">
-                  Add Task
-                </button>
-                <button type="button" id="cancel-edit" class="btn btn-secondary" hidden>
-                  Cancel Edit
-                </button>
-              </div>
-            </form>
-          </section>
-
-          <section class="panel panel-categories" aria-labelledby="categories-heading">
-            <h2 id="categories-heading">Categories</h2>
-            <form id="category-form" class="inline-form">
-              <div class="field inline-field">
-                <label for="category-name" class="sr-only">New category name</label>
-                <input
-                  type="text"
-                  id="category-name"
-                  name="categoryName"
-                  placeholder="New category name"
-                  required
-                  autocomplete="off"
-                />
-              </div>
-              <button type="submit" id="category-submit" class="btn btn-secondary">
-                Add Category
-              </button>
-            </form>
-            <div id="category-list" class="category-tags" aria-live="polite"></div>
-          </section>
-        </aside>
-
-        <section class="panel panel-tasks" aria-labelledby="list-heading">
-          <div class="list-header">
+      <section class="tasks-panel" aria-labelledby="list-heading">
+        <div class="tasks-toolbar">
+          <div class="tasks-heading-group">
             <h2 id="list-heading">Tasks</h2>
             <span id="task-count" class="task-count">0 tasks</span>
           </div>
 
-          <div class="filter-bar">
+          <div class="filter-controls">
             <div class="field">
               <label for="filter-category">Category</label>
               <select id="filter-category">
@@ -115,19 +117,17 @@
               </select>
             </div>
 
-            <div class="filter-actions">
-              <button type="button" id="reset-filters" class="btn btn-secondary">
-                Reset Filters
-              </button>
-            </div>
+            <button type="button" id="reset-filters" class="btn btn-secondary">
+              Reset Filters
+            </button>
           </div>
+        </div>
 
-          <div id="task-list" class="task-list"></div>
-        </section>
-      </div>
+        <div id="task-list" class="task-grid"></div>
+      </section>
     </main>
 
-    <footer class="app-footer">
+    <footer class="page-footer">
       <p>Vistula Task Manager Extended</p>
       <p><a href="info.json">Application Metadata (info.json)</a></p>
     </footer>
